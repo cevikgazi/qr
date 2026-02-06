@@ -1,0 +1,30 @@
+{
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "packages": [
+      "wayland",
+      "libxkbcommon",
+      "xorg.libX11",
+      "xorg.libXcursor",
+      "xorg.libXi",
+      "xorg.libXrandr",
+      "xorg.libXinerama",
+      "xorg.libXrender",
+      "xorg.libXext",
+      "xorg.libXfixes",
+      "xorg.xvfb",
+      "gcc",
+      "pkg-config",
+      "pkgsCross.mingwW64.stdenv.cc"
+    ],
+    "shell": {
+      "init_hook": [
+        "echo 'DevBox ready for Windows cross-compile!' > /dev/null"
+      ],
+      "scripts": {
+        "build-windows": [
+          "rustup target add x86_64-pc-windows-gnu",
+          "cargo build --release --target x86_64-pc-windows-gnu"
+        ]
+      }
+    }
+  }
